@@ -16,17 +16,19 @@ export async function createClient() {
         getAll() {
           return cookieStore.getAll()
         },
-        set(name, value, options) {
+        setAll(cookiesToSet) {
           try {
-            cookieStore.set(name, value, options)
+            cookiesToSet.forEach(({ name, value, options }) =>
+              cookieStore.set(name, value, options)
+            )
           } catch {
-            // The `set` method was called from a Server Component.
+            // The `setAll` method was called from a Server Component.
             // This can be ignored if you have a middleware handling cookie sets.
           }
         },
-        remove(name, options) {
+        remove(key, options) {
           try {
-            cookieStore.set(name, value, options)
+            cookieStore.set(key, '', options)
           } catch {
             // The `remove` method was called from a Server Component.
           }
